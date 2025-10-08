@@ -6,8 +6,8 @@ import { Link } from 'react-router';
 const AppCard = ({app}) => {
     const {id, image, title, downloads, ratingAvg} = app;
     return (
-        <Link to={`/appDetails/${id}`}>
-            <div className='bg-white p-3 rounded-xl space-y-3'>
+        <Link to={`/apps/${id}`}>
+            <div className='bg-white p-3 rounded-xl space-y-3 hover:scale-105 transition ease-in-out'>
                 <div className='overflow-hidden'>
                     <img className='rounded-2xl w-full object-cover' src={image} alt="" />
                 </div>

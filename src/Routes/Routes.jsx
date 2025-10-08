@@ -27,7 +27,7 @@ const router = createBrowserRouter([
                 Component: Installation
             },
             {
-                path: "/appDetails/:id",
+                path: "/apps/:id",
                 Component: AppDetails
             },
         ]

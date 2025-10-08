@@ -6,8 +6,8 @@ import TrendingApps from './TrendingApps';
 const Home = () => {
     return (
         <div>
-            <Banner></Banner>
-            <Status></Status>
+            {/* <Banner></Banner> */}
+            {/* <Status></Status> */}
             <TrendingApps></TrendingApps>
         </div>
     );
