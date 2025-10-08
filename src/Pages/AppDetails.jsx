@@ -4,10 +4,11 @@ import useAppsHook from '../Hooks/useAppsHook';
 import downloadImg from '../assets/images/download.png'
 import ratingImg from '../assets/images/ratings.png'
 import reviewImg from '../assets/images/review.png'
+import Chart from './Chart';
 
 const AppDetails = () => {
     const {id} = useParams();
-    const {apps, error, loading} = useAppsHook();
+    const {apps, loading} = useAppsHook();
     
     const matchedApp = apps.find(app => app.id === Number(id));
     
@@ -15,16 +16,16 @@ const AppDetails = () => {
         return <p>Loading...</p>
     }
 
-    const {image, title, companyName, description, downloads, ratingAvg, ratings, reviews, size} = matchedApp;
-    console.log(matchedApp);
+    const {image, title, companyName, description, downloads, ratingAvg, ratings, reviews} = matchedApp;
+
     return (
         <div className='bg-[#F5F5F5]'>
             <div className='w-11/12 mx-auto py-20 hover:scale-101 transition ease-in-out'>
                 <div className='flex gap-10 mb-10'>
-                    <div className='w-3/12 border'>
+                    <div className='w-3/12'>
                         <img className='w-full object-cover rounded-xl' src={image} alt="" />
                     </div>
-                    <div className='flex-1 border'>
+                    <div className='flex-1'>
                         <div>
                             <h1 className='font-bold text-[32px]'>{title}</h1>
                             <p className='text-[#617481]'>Developed by <span className="bg-gradient-to-r from-[#6644E0] to-[#9463EC] bg-clip-text text-transparent font-bold">{companyName}</span></p>
@@ -53,6 +54,9 @@ const AppDetails = () => {
                 {/* Rechart */}
                 <div>
                     <h1 className='text-2xl font-semibold'>Ratings</h1>
+                    <div>
+                        <Chart ratings={ratings}></Chart>
+                    </div>
                 </div>
                 <hr className='opacity-[0.2] text-gray-400 border-1 my-5'/>
                 <div>
