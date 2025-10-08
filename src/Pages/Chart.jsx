@@ -19,23 +19,15 @@ const Chart = ({ratings}) => {
             <ResponsiveContainer>
                 <ComposedChart
                     layout='vertical'
-                    width={500}
-                    height={400}
                     data={ratings}
-                    margin={{
-                        top: 20,
-                        right: 20,
-                        bottom: 20,
-                        left: 20,
-                    }}
                 >
                     <CartesianGrid stroke='#f5f5f5'></CartesianGrid>
-                    <XAxis type='number' />
-                    <YAxis dataKey="name" type="category" scale="auto" reversed/>
+                    <XAxis type='number'/>
+                    <YAxis dataKey="name" type="category" scale="auto" axisLine={false} tickLine={false} reversed/>
                     <Tooltip />
                     <Legend />
                     <Area dataKey="name" fill="#8884d8" stroke="#8884d8" />
-                    <Bar dataKey="count" barSize={20} fill="#F81" />
+                    <Bar dataKey="count" barSize={20} fill="#6A56E1" />
                 </ComposedChart>
             </ResponsiveContainer>
         </div>

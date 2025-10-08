@@ -1,12 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams } from 'react-router';
 import useAppsHook from '../Hooks/useAppsHook';
 import downloadImg from '../assets/images/download.png'
 import ratingImg from '../assets/images/ratings.png'
 import reviewImg from '../assets/images/review.png'
 import Chart from './Chart';
+import Swal from 'sweetalert2'
+import withReactContent from 'sweetalert2-react-content'
 
+const MySwal = withReactContent(Swal)
 const AppDetails = () => {
+    const [install, setInstall] = useState(false);
     const {id} = useParams();
     const {apps, loading} = useAppsHook();
     
@@ -16,7 +20,17 @@ const AppDetails = () => {
         return <p>Loading...</p>
     }
 
-    const {image, title, companyName, description, downloads, ratingAvg, ratings, reviews} = matchedApp;
+    const {image, title, companyName, description, downloads, ratingAvg, ratings, reviews, size} = matchedApp;
+
+    const handleInstall = () => {
+        setInstall(true)
+        Swal.fire({
+            title: "Installed Successfully!",
+            icon: "success",
+            draggable: true
+        });         
+
+    }
 
     return (
         <div className='bg-[#F5F5F5]'>
@@ -47,6 +61,9 @@ const AppDetails = () => {
                                 <p>Total Reviews</p>
                                 <p className='font-extrabold text-4xl'>{reviews}</p>
                             </div>
+                        </div>
+                        <div>
+                            <button onClick={handleInstall} disabled={install} className='bg-[#00D390] text-white text-lg font-semibold mt-3 py-3 px-5 rounded-lg cursor-pointer'>{install ? "Installed" : `Install Now (${size}MB)`}</button>
                         </div>
                     </div>
                 </div>
