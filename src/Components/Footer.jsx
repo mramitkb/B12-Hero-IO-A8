@@ -7,16 +7,15 @@ const Footer = () => {
       <footer className="footer sm:footer-horizontal text-neutral-content p-10">
         <aside>
           <div className="space-y-3">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 justify-center md:justify-start">
               <img className="w-12" src={logoImg} alt="" />
               <h1 className="inline-block bg-gradient-to-r from-[#6644E0] to-[#9463EC] bg-clip-text text-transparent font-black text-3xl">Hero IO</h1>
             </div>
-            <p className="w-1/2 md:w-4/5">"Building smart, productive apps for our clients.
-            Turning ideas into powerful digital solutions."</p>
+            <p className="w-full mx-auto md:w-4/5 text-center md:text-start md:mx-0">"Building smart, productive apps for our clients. Turning ideas into powerful digital solutions."</p>
           </div>
         </aside>
-        <nav>
-          <h6 className="footer-title">Social</h6>
+        <nav className="flex flex-col items-center md:items-start justify-center w-full mx-auto">
+            <h6 className="footer-title">Social</h6>
           <div className="grid grid-flow-col gap-4">
             <a>
               <svg
