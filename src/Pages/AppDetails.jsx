@@ -5,12 +5,9 @@ import downloadImg from '../assets/images/download.png'
 import ratingImg from '../assets/images/ratings.png'
 import reviewImg from '../assets/images/review.png'
 import Chart from './Chart';
-import { Bounce, toast } from 'react-toastify';
 import Loading from './Loading';
-// import Swal from 'sweetalert2'
-// import withReactContent from 'sweetalert2-react-content'
+import { addDataToDB } from '../Utility/addToDB';
 
-// const MySwal = withReactContent(Swal)
 const AppDetails = () => {
     const [install, setInstall] = useState(false);
     const {id} = useParams();
@@ -23,26 +20,12 @@ const AppDetails = () => {
     }
 
     const {image, title, companyName, description, downloads, ratingAvg, ratings, reviews, size} = matchedApp;
+    // console.log(appId);
 
-    const handleInstall = () => {
+    const handleInstall = (appId) => {
         setInstall(true)
-        // Swal.fire({
-        //     title: "Installed Successfully!",
-        //     icon: "success",
-        //     draggable: true
-        // });  
-        toast.success('Installed Successfully!', {
-            position: "top-right",
-            autoClose: 5000,
-            hideProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-            theme: "dark",
-            transition: Bounce,
-        });       
-
+        
+        addDataToDB(appId);
     }
 
     return (
@@ -76,7 +59,7 @@ const AppDetails = () => {
                             </div>
                         </div>
                         <div>
-                            <button onClick={handleInstall} disabled={install} className='bg-[#00D390] text-white text-lg font-semibold mt-3 py-3 px-5 rounded-lg cursor-pointer'>{install ? "Installed" : `Install Now (${size}MB)`}</button>
+                            <button onClick={() => handleInstall(id)} disabled={install} className='bg-[#00D390] text-white text-lg font-semibold mt-3 py-3 px-5 rounded-lg cursor-pointer'>{install ? "Installed" : `Install Now (${size}MB)`}</button>
                         </div>
                     </div>
                 </div>
