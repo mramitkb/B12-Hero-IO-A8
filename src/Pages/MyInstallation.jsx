@@ -29,7 +29,7 @@ const MyInstallation = ({app}) => {
                   <img className="w-4" src={ratingImg} alt="" />
                   <p className=" text-[#FF8811]">{ratingAvg}</p>
                 </div>
-                <p>{size} MB</p>
+                <p>{size}MB</p>
               </div>
             </div>
           </div>

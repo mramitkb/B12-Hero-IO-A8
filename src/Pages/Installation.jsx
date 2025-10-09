@@ -19,7 +19,7 @@ const Installation = () => {
         
         const installedApps = loaderApps.filter(app => storedIdInNumber.includes(app.id));
         setInstalled(installedApps);
-    }, [])
+    }, [loaderApps])
 
     if(loading) {
         return <Loading></Loading>
@@ -41,7 +41,7 @@ const Installation = () => {
 
 
     return (
-        <div className='bg-[#F5F5F5]'>
+        <div className='bg-[#F5F5F5] min-h-150'>
             <div className='w-11/12 mx-auto py-20'>
                 <div className='text-center space-y-3'>
                     <h1 className='text-4xl font-bold'>Your Installed Apps</h1>
