@@ -1,6 +1,7 @@
 import React from 'react';
 import AppCard from './AppCard';
 import useAppsHook from '../Hooks/useAppsHook';
+import { Link } from 'react-router';
 
 
 const TrendingApps = () => {
@@ -18,6 +19,9 @@ const TrendingApps = () => {
                     <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-10 mt-12'>
                         {homeApps.map(app => <AppCard app={app} key={app.id}></AppCard>)}
                     </div>
+                    <Link to="/apps">
+                        <button className='btn rounded-lg py-5 px-8 text-white text-base md:text-lg bg-gradient-to-r from-[#6644E0] to-[#9463EC] mt-10'>Show All Apps</button>
+                    </Link>
                 </div>
             </div>
         </div>
