@@ -2,25 +2,32 @@ import React, { useState } from 'react';
 import useAppsHook from '../Hooks/useAppsHook';
 import AppCard from './AppCard';
 import { Link } from 'react-router';
+import appErrorImg from '../assets/images/App-Error.png'
+import Loading from './Loading';
 
 const Apps = () => {
     const [search, setSearch] = useState('');
-    const {apps} = useAppsHook();
+    const {apps, loading} = useAppsHook();
     
+    if(loading) {
+        return <Loading></Loading>
+    }
+
     const cleanSearch = search.trim().toLowerCase();
 
+
     const searchedApps = cleanSearch ? apps.filter(app => app.title.toLowerCase().includes(cleanSearch)) : apps;
-    
+
     return (
         <div className='bg-[#F5F5F5]'>
             <div className='w-11/12 mx-auto py-20'>
                 <div className='text-center space-y-3'>
-                    <h1 className='text-5xl font-bold'>Our All Applications</h1>
+                    <h1 className='text-4xl font-bold'>Our All Applications</h1>
                     <p className='text-lg text-[#617481]'>Explore All Apps on the Market developed by us. We code for Millions...</p>
                 </div>
                 {/* Search Functionality */}
                 <div className='mt-10 flex items-center justify-between'>
-                    <h2 className='text-2xl font-semibold'>({searchedApps.length}) Apps Found</h2>
+                    <h2 className='text-xl font-semibold'>({searchedApps.length}) Apps Found</h2>
                     <div>
                         <label className="input">
                             <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -43,10 +50,14 @@ const Apps = () => {
                 {searchedApps.length === 0 
                 ?
                 (
-                    <div className='text-center mt-12'> 
-                        <h3 className='text-5xl font-bold text-red-400'>No Apps Found!</h3>
+                    <div className='text-center mt-12 space-y-5'> 
+                        <div>
+                            <img className='mx-auto' src={appErrorImg} alt="" />
+                        </div>
+                        <h3 className='text-3xl font-bold text-red-400'>OOPS!! APP NOT FOUND...</h3>
+                        <p className='text-[#617481]'>The App you are requesting is not found on our system. Please try another apps.</p>
                         <Link to="/apps">
-                            <button onClick={() => setSearch("")} className='btn rounded-lg py-5 px-8 text-white text-base md:text-lg bg-gradient-to-r from-[#6644E0] to-[#9463EC] mt-10'>Show All Apps</button>
+                            <button onClick={() => setSearch("")} className='btn rounded-lg py-5 px-8 text-white text-base md:text-lg bg-gradient-to-r from-[#6644E0] to-[#9463EC]'>Show All Apps</button>
                         </Link>
                     </div>
                 )

@@ -5,10 +5,12 @@ import downloadImg from '../assets/images/download.png'
 import ratingImg from '../assets/images/ratings.png'
 import reviewImg from '../assets/images/review.png'
 import Chart from './Chart';
-import Swal from 'sweetalert2'
-import withReactContent from 'sweetalert2-react-content'
+import { Bounce, toast } from 'react-toastify';
+import Loading from './Loading';
+// import Swal from 'sweetalert2'
+// import withReactContent from 'sweetalert2-react-content'
 
-const MySwal = withReactContent(Swal)
+// const MySwal = withReactContent(Swal)
 const AppDetails = () => {
     const [install, setInstall] = useState(false);
     const {id} = useParams();
@@ -17,18 +19,29 @@ const AppDetails = () => {
     const matchedApp = apps.find(app => app.id === Number(id));
     
     if(loading) {
-        return <p>Loading...</p>
+        return <Loading></Loading>
     }
 
     const {image, title, companyName, description, downloads, ratingAvg, ratings, reviews, size} = matchedApp;
 
     const handleInstall = () => {
         setInstall(true)
-        Swal.fire({
-            title: "Installed Successfully!",
-            icon: "success",
-            draggable: true
-        });         
+        // Swal.fire({
+        //     title: "Installed Successfully!",
+        //     icon: "success",
+        //     draggable: true
+        // });  
+        toast.success('Installed Successfully!', {
+            position: "top-right",
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "dark",
+            transition: Bounce,
+        });       
 
     }
 
@@ -59,7 +72,7 @@ const AppDetails = () => {
                             <div className='space-y-2'>
                                 <img src={reviewImg} alt="" />
                                 <p>Total Reviews</p>
-                                <p className='font-extrabold text-4xl'>{reviews}</p>
+                                <p className='font-extrabold text-4xl'>{reviews}K</p>
                             </div>
                         </div>
                         <div>

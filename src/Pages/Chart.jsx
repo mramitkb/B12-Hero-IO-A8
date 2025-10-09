@@ -23,7 +23,7 @@ const Chart = ({ratings}) => {
                 >
                     <CartesianGrid stroke='#f5f5f5'></CartesianGrid>
                     <XAxis type='number'/>
-                    <YAxis dataKey="name" type="category" scale="auto" axisLine={false} tickLine={false} reversed/>
+                    <YAxis dataKey="name" type="category" scale="auto" reversed/>
                     <Tooltip />
                     <Legend />
                     <Area dataKey="name" fill="#8884d8" stroke="#8884d8" />

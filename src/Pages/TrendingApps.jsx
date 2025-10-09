@@ -2,10 +2,12 @@ import React from 'react';
 import AppCard from './AppCard';
 import useAppsHook from '../Hooks/useAppsHook';
 import { Link } from 'react-router';
+import Loading from './Loading';
 
 
 const TrendingApps = () => {
     const {apps} = useAppsHook();
+
 
     const homeApps = apps.slice(0, 8);
 
