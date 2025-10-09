@@ -1,19 +1,45 @@
-import React from 'react';
-import downloadImg from '../assets/images/download.png'
-import ratingImg from '../assets/images/ratings.png'
+import React, { useEffect, useState } from 'react';
+
 import useAppsHook from '../Hooks/useAppsHook';
 import Loading from './Loading';
+import { getDataFromDB } from '../Utility/addToDB';
+import { useLoaderData } from 'react-router';
+import MyInstallation from './MyInstallation';
 
 const Installation = () => {
 
     const {loading} = useAppsHook();
+    const [installed, setInstalled] = useState([]);
+    const [sorted, setSorted] = useState("");
+    const loaderApps = useLoaderData();
+
+    useEffect(() => {
+        const storedAppsData = getDataFromDB();
+        const storedIdInNumber = storedAppsData.map(appsId => Number(appsId));
+        
+        const installedApps = loaderApps.filter(app => storedIdInNumber.includes(app.id));
+        setInstalled(installedApps);
+    }, [])
 
     if(loading) {
         return <Loading></Loading>
     }
-    const handleSort = (type) => {
-        console.log("got it", type);
-    }
+    
+    const handleSort = (() => {
+
+        if(sorted === "asc") {
+            return [...installed].sort((a, b) => a.downloads - b.downloads);
+        }
+        else if(sorted === "desc") {
+            return [...installed].sort((a, b) => b.downloads - a.downloads);
+        }
+        else{
+            return installed;
+        }
+    })();
+
+
+
     return (
         <div className='bg-[#F5F5F5]'>
             <div className='w-11/12 mx-auto py-20'>
@@ -23,42 +49,16 @@ const Installation = () => {
                 </div>
                 {/* Sorting */}
                 <div className='mt-10 flex items-center justify-between'>
-                    <h2 className='text-xl font-semibold'>(0) Apps Found</h2>
-                    <div className="dropdown dropdown-bottom">
-                        <div tabIndex={0} role="button" className="btn m-1">Sort By :Downloads</div>
-                        <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
-                            <li><a onClick={() => handleSort("High-Low")}>High-Low</a></li>
-                            <li><a onClick={() => handleSort("Low-High")}>Low-High</a></li>
-                        </ul>
-                    </div>           
+                    <h2 className='text-xl font-semibold'>({installed.length}) Apps Found</h2>
+                    <select value={sorted} onChange={e => setSorted(e.target.value)} className="select w-fit">
+                        <option value="downloads">Sort By: Downloads</option>
+                        <option value="asc">Low-High</option>
+                        <option value="desc">High-Low</option>
+                    </select>           
                 </div>
-                <div className='flex items-center justify-between bg-white p-5 mt-5 rounded-xl'>
-                    <div className='flex items-center gap-5'>
-                        <div className=''>
-                            <img className='w-16' src="https://i.ibb.co.com/4nr2F03t/Travel-Map.png" alt="" />
-                        </div>
-                        <div className='space-y-2'>
-                            <h1 className='text-xl font-medium'>Forest: Focus for Productivity</h1>
-                            <div>
-                                <div className='flex items-center justify-between'>
-                                    <div className='flex items-center justify-center gap-2'>
-                                        <img className='w-4' src={downloadImg} alt="" />
-                                        <p className=' text-[#00D390]'>9M</p>
-                                    </div>
-                                    <div className='flex items-center justify-center gap-2'>
-                                        <img className='w-4' src={ratingImg} alt="" />
-                                        <p className=' text-[#FF8811]'>5</p>
-                                    </div>
-                                    <p>258 MB</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <button className='bg-[#00D390] text-white text-lg font-semibold mt-3 py-1 px-3 rounded-lg cursor-pointer'>
-                            Uninstall
-                        </button>
-                    </div>
+                {/* Installed Card */}
+                <div>
+                    {handleSort.map(app => <MyInstallation app={app} key={app.id}></MyInstallation>)}
                 </div>
             </div>
         </div>

@@ -15,7 +15,7 @@ const AppCard = ({app}) => {
                 <div className='flex items-center justify-between'>
                     <div className='flex items-center justify-center gap-1 bg-[#F1F5E8] px-2 py-1 rounded-lg'>
                         <img className='w-4' src={downloadImg} alt="" />
-                        <p className=' text-[#00D390]'>{downloads}</p>
+                        <p className=' text-[#00D390]'>{downloads}M</p>
                     </div>
                     <div className='flex items-center justify-center gap-1 bg-[#FFF0E1] px-2 py-1 rounded-lg'>
                         <img className='w-4' src={ratingImg} alt="" />

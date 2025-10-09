@@ -45,7 +45,7 @@ const AppDetails = () => {
                             <div className='space-y-2'>
                                 <img src={downloadImg} alt="" />
                                 <p>Downloads</p>
-                                <p className='font-extrabold text-4xl'>{downloads}</p>
+                                <p className='font-extrabold text-4xl'>{downloads}M</p>
                             </div>
                             <div className='space-y-2'>
                                 <img src={ratingImg} alt="" />
