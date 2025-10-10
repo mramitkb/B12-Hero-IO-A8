@@ -3,23 +3,21 @@ import React, { useEffect, useState } from 'react';
 import useAppsHook from '../Hooks/useAppsHook';
 import Loading from './Loading';
 import { getDataFromDB, removeDataFromDB } from '../Utility/addToDB';
-import { useLoaderData } from 'react-router';
 import MyInstallation from './MyInstallation';
 
 const Installation = () => {
 
-    const {loading} = useAppsHook();
+    const {apps, loading} = useAppsHook();
     const [installed, setInstalled] = useState([]);
     const [sorted, setSorted] = useState("");
-    const loaderApps = useLoaderData();
-
+    
     useEffect(() => {
         const storedAppsData = getDataFromDB();
         const storedIdInNumber = storedAppsData.map(appsId => Number(appsId));
         
-        const installedApps = loaderApps.filter(app => storedIdInNumber.includes(app.id));
+        const installedApps = apps.filter(app => storedIdInNumber.includes(app.id));
         setInstalled(installedApps);
-    }, [loaderApps])
+    }, [apps])
 
 
     const handleUninstall = (id) => {

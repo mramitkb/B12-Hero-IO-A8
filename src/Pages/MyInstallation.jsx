@@ -4,7 +4,6 @@ import ratingImg from "../assets/images/ratings.png";
 
 const MyInstallation = ({app, handleUninstall}) => {
     const {id, image, title, downloads, ratingAvg, size} = app;
-  
   return (
     <div>
       <div className="flex items-center justify-between bg-white p-5 mt-5 rounded-xl">
