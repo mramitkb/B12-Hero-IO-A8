@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 import useAppsHook from '../Hooks/useAppsHook';
 import Loading from './Loading';
-import { getDataFromDB } from '../Utility/addToDB';
+import { getDataFromDB, removeDataFromDB } from '../Utility/addToDB';
 import { useLoaderData } from 'react-router';
 import MyInstallation from './MyInstallation';
 
@@ -20,6 +20,12 @@ const Installation = () => {
         const installedApps = loaderApps.filter(app => storedIdInNumber.includes(app.id));
         setInstalled(installedApps);
     }, [loaderApps])
+
+
+    const handleUninstall = (id) => {
+        removeDataFromDB(id);
+        setInstalled((prev) => prev.filter((app) => app.id !== id));
+    }
 
     if(loading) {
         return <Loading></Loading>
@@ -58,7 +64,7 @@ const Installation = () => {
                 </div>
                 {/* Installed Card */}
                 <div>
-                    {handleSort.map(app => <MyInstallation app={app} key={app.id}></MyInstallation>)}
+                    {handleSort.map(app => <MyInstallation app={app} key={app.id} handleUninstall={handleUninstall}></MyInstallation>)}
                 </div>
             </div>
         </div>

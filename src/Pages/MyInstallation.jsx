@@ -1,15 +1,10 @@
 import React from "react";
 import downloadImg from "../assets/images/download.png";
 import ratingImg from "../assets/images/ratings.png";
-import { removeDataFromDB } from "../Utility/addToDB";
 
-const MyInstallation = ({app}) => {
+const MyInstallation = ({app, handleUninstall}) => {
     const {id, image, title, downloads, ratingAvg, size} = app;
   
-    const handleUninstall = (id) => {
-      removeDataFromDB(id);
-
-    }
   return (
     <div>
       <div className="flex items-center justify-between bg-white p-5 mt-5 rounded-xl">

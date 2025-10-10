@@ -43,16 +43,26 @@ const addDataToDB = (id) => {
                     progress: undefined,
                     theme: "dark",
                     transition: Bounce,
-                });
+        });
     }
 }
 
 // 3. remove from local storage
 const removeDataFromDB = (id) => {
     const storedData = getDataFromDB();
-
-    const updateData = storedData.filter(data => data.id !== id);
+    const updateData = storedData.filter(data => Number(data) !== id);
     localStorage.setItem("data", JSON.stringify(updateData));
+    toast.error('App uninstall Completed!', {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+        transition: Bounce,
+        });
 }
 
 
