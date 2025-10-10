@@ -31,7 +31,7 @@ const AppDetails = () => {
     return (
         <div className='bg-[#F5F5F5]'>
             <div className='w-11/12 mx-auto py-20 hover:scale-101 transition ease-in-out'>
-                <div className='flex md:gap-10 mb-10'>
+                <div className='flex gap-3 md:gap-10 mb-10'>
                     <div className='w-fit md:w-3/12'>
                         <img className='w-full object-cover rounded-xl' src={image} alt="" />
                     </div>
