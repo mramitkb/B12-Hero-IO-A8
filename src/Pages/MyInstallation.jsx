@@ -20,7 +20,7 @@ const MyInstallation = ({app}) => {
               {title}
             </h1>
             <div>
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center justify-between gap-3 md:gap-4">
                 <div className="flex items-center justify-center gap-2">
                   <img className="w-4" src={downloadImg} alt="" />
                   <p className=" text-[#00D390]">{downloads}M</p>
@@ -35,7 +35,7 @@ const MyInstallation = ({app}) => {
           </div>
         </div>
         <div>
-          <button className="bg-[#00D390] text-white text-lg font-semibold mt-3 py-1 px-3 rounded-lg cursor-pointer">
+          <button className="bg-[#00D390] text-white text-sm md:text-lg font-semibold mt-3 py-1 px-2 rounded-lg cursor-pointer">
             Uninstall
           </button>
         </div>

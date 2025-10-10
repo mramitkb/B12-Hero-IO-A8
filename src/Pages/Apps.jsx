@@ -22,13 +22,13 @@ const Apps = () => {
         <div className='bg-[#F5F5F5]'>
             <div className='w-11/12 mx-auto py-20'>
                 <div className='text-center space-y-3'>
-                    <h1 className='text-4xl font-bold'>Our All Applications</h1>
-                    <p className='text-lg text-[#617481]'>Explore All Apps on the Market developed by us. We code for Millions...</p>
+                    <h1 className='text-3xl md:text-4xl font-bold'>Our All Applications</h1>
+                    <p className='text-sm md:text-lg text-[#617481]'>Explore All Apps on the Market developed by us. We code for Millions...</p>
                 </div>
                 {/* Search Functionality */}
                 <div className='mt-10 flex items-center justify-between'>
-                    <h2 className='text-xl font-semibold'>({searchedApps.length}) Apps Found</h2>
-                    <div>
+                    <h2 className='text-base md:text-xl font-semibold'>({searchedApps.length}) Apps Found</h2>
+                    <div className='w-40 md:w-fit'>
                         <label className="input">
                             <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                 <g
@@ -42,7 +42,7 @@ const Apps = () => {
                                 <path d="m21 21-4.3-4.3"></path>
                                 </g>
                             </svg>
-                            <input value={search} onChange={e => setSearch(e.target.value)} type="search" required placeholder="Search Apps" />
+                            <input className='' value={search} onChange={e => setSearch(e.target.value)} type="search" required placeholder="Search Apps" />
                         </label>
                     </div>
                 </div>

@@ -44,12 +44,12 @@ const Installation = () => {
         <div className='bg-[#F5F5F5] min-h-150'>
             <div className='w-11/12 mx-auto py-20'>
                 <div className='text-center space-y-3'>
-                    <h1 className='text-4xl font-bold'>Your Installed Apps</h1>
-                    <p className='text-lg text-[#617481]'>Explore All Trending Apps on the Market developed by us.</p>
+                    <h1 className='text-3xl md:text-4xl font-bold'>Your Installed Apps</h1>
+                    <p className='text-sm md:text-lg text-[#617481]'>Explore All Trending Apps on the Market developed by us.</p>
                 </div>
                 {/* Sorting */}
                 <div className='mt-10 flex items-center justify-between'>
-                    <h2 className='text-xl font-semibold'>({installed.length}) Apps Found</h2>
+                    <h2 className='text-lg md:text-xl font-semibold'>({installed.length}) Apps Found</h2>
                     <select value={sorted} onChange={e => setSorted(e.target.value)} className="select w-fit">
                         <option value="downloads">Sort By: Downloads</option>
                         <option value="asc">Low-High</option>
