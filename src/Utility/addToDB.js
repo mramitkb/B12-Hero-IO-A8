@@ -47,4 +47,13 @@ const addDataToDB = (id) => {
     }
 }
 
-export {getDataFromDB, addDataToDB};
+// 3. remove from local storage
+const removeDataFromDB = (id) => {
+    const storedData = getDataFromDB();
+
+    const updateData = storedData.filter(data => data.id !== id);
+    localStorage.setItem("data", JSON.stringify(updateData));
+}
+
+
+export {getDataFromDB, addDataToDB, removeDataFromDB};

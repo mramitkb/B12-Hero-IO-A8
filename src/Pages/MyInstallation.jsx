@@ -1,9 +1,15 @@
 import React from "react";
 import downloadImg from "../assets/images/download.png";
 import ratingImg from "../assets/images/ratings.png";
+import { removeDataFromDB } from "../Utility/addToDB";
 
 const MyInstallation = ({app}) => {
-    const {image, title, downloads, ratingAvg, size} = app;
+    const {id, image, title, downloads, ratingAvg, size} = app;
+  
+    const handleUninstall = (id) => {
+      removeDataFromDB(id);
+
+    }
   return (
     <div>
       <div className="flex items-center justify-between bg-white p-5 mt-5 rounded-xl">
@@ -35,7 +41,7 @@ const MyInstallation = ({app}) => {
           </div>
         </div>
         <div>
-          <button className="bg-[#00D390] text-white text-sm md:text-lg font-semibold mt-3 py-1 px-2 rounded-lg cursor-pointer">
+          <button onClick={() => handleUninstall(id)} className="bg-[#00D390] text-white text-sm md:text-lg font-semibold mt-3 py-1 px-2 rounded-lg cursor-pointer">
             Uninstall
           </button>
         </div>
